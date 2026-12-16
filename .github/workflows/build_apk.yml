@@ -50,6 +50,11 @@ jobs:
           $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager \
             "platform-tools" "platforms;android-33" "build-tools;33.0.2"
 
+      - name: Link sdkmanager where Buildozer expects it
+        run: |
+          sudo ln -sfn $ANDROID_HOME/cmdline-tools/latest $ANDROID_HOME/tools
+          ls -l $ANDROID_HOME/tools/bin/sdkmanager
+
       - name: Install Buildozer and Cython
         run: |
           pip install --upgrade pip
