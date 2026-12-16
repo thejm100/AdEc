@@ -12,7 +12,10 @@ android.permissions = WRITE_EXTERNAL_STORAGE,READ_EXTERNAL_STORAGE
 android.api = 33
 android.minapi = 21
 android.ndk = 25c
-android.buildtools_version = 33.0.2
+android.archs = arm64-v8a
+android.accept_sdk_license = True
+android.sdk_path = /usr/local/lib/android/sdk
+android.skip_update = True
 
 [buildozer]
 log_level = 2
