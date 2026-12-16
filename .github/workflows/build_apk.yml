@@ -20,6 +20,16 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Cache Buildozer and Android SDK/NDK
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.buildozer
+            .buildozer
+          key: buildozer-adec-${{ runner.os }}-api33-ndk25c-bt3302-${{ hashFiles('buildozer.spec') }}
+          restore-keys: |
+            buildozer-adec-${{ runner.os }}-api33-ndk25c-bt3302-
+
       - name: Install system dependencies for Buildozer
         run: |
           sudo apt-get update
